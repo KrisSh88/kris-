@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Курс «Искусство шитья: от новичка до профи»</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.5.1/css/all.css" crossorigin="anonymous">
+    <!-- Шрифт Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+       body {
+      background-image: url('https://i.pinimg.com/736x/4c/1a/e4/4c1ae42fc4634aba8fca4dab0754d12f.jpg');
+      background-repeat: no-repeat;          /* не повторять изображение */
+      background-position: center center;  /* центрировать */
+      background-size: cover;              /* заполнить весь экран */
+      margin: 0;
+      padding: 0;
+      height: 100vh;                      /* 100% высоты экрана */
+    }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        body {
+            color: #ffffff;
+            line-height: 1.6;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        section {
+            padding: 80px 0;
+        }
+        h1, h2, h3 {
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+        p {
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #1a0000;
+            color: white;
+            padding: 14px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .btn:hover {
+            background-color: #420101;
+            transform: translateY(-2px);
+        }
+
+        /* Экран 1: Главный баннер */
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 25px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        .hero .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .hero .btn .fas {
+            font-size: 14px;
+        }
+
+        /* Экран 2: О курсе */
+        .about {
+            background-color: #420101;
+            text-align: center;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .feature-card {
+            background: rgb(47, 0, 0);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .feature-card .icon-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: rgba(237, 58, 58, 0.15);
+            margin-bottom: 15px;
+        }
+        .feature-card .fas {
+            font-size: 20px;
+            color: #ed3a3a;
+        }
+        .feature-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            justify-content: center;
+        }
+        .feature-card p {
+            text-align: center;
+        }
+
+        /* Экран 3: Программа курса */
+        .program {
+            background-color: white;
+        }
+        .modules {
+            max-width: 900px;
+            margin: 40px auto;
+        }
+        .module-item {
+            border: 1px solid #E5E7EB;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: box-shadow 0.3s;
+        }
+        .module-item:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        .module-title {
+            font-weight: 600;
+            color: #7C3AED;
+            margin-bottom: 10px;
+        }
+
+        /* Экран 4: Преподаватели */
+        .instructors {
+            background-color: #F3F4F6;
+            text-align: center;
+        }
+        .instructor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .instructor-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        .instructor-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .instructor-info {
+            padding: 20px;
+        }
+
+        /* Экран 5: Форма записи */
+        .cta {
+            background: linear-gradient(135deg, #ed3a3a 0%, #501404 100%);
+            color: white;
+            text-align: center;
+        }
+        .cta-form {
+            max-width: 500px;
+            margin: 40px auto;
+            display: grid;
+            gap: 15px;
+        }
+        .cta-form input {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        .cta-form input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        .cta-form button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+    </style>
+</head>
+<body>
+    <!-- Экран 1: Главный баннер -->
+    <section class="hero">
+        <div class="container">
+            <h1>Курс «Искусство шитья: от новичка до профи»</h1>
+            <p>Освойте искусство создания одежды с нуля: от первых стежков до авторских коллекций</p>
+            <a href="#form" class="btn">Записаться на курс</a>
+        </div>
+        
+    </section>
+
+    <!-- Экран 2: О курсе -->
+    <section class="about">
+        <div class="container">
+            <h2>Почему наш курс?</h2>
+            <p>Мы объединили многолетний опыт профессиональных портных и современные методики обучения, чтобы вы смогли освоить шитье в комфортном темпе и с гарантированным результатом.</p>
+            <div class="features">
+                <div class="feature-card">
+                    <h3>Практика с первого занятия</h3>
+                    <p>Каждый урок включает практические задания с обратной связью от преподавателя.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Персональный подход</h3>
+                    <p>Группы до 8 человек — внимание к каждому ученику.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Пожизненный доступ</h3>
+                    <p>Все материалы остаются с вами навсегда.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Сертификат</h3>
+                    <p>Официальный документ</p>
+                </div>  
+                 </section>
+                 <!-- Экран 6: Результаты учеников -->
+<!-- Экран 6: Работы учеников -->
+<section class="works">
+  <div class="container">
+    <h2 style="display: flex; align-items: center; justify-content: center; gap: 12px; color: #ffffff;">
+      <i class="fas fa-image" style="font-size: 24px;"></i>
+      Работы наших учеников
+    </h2>
+    <p style="text-align: center; max-width: 700px; margin: 20px auto 30px; color: #ffffff;">
+      Вот что создали первокурсники за первые 2 недели обучения
+    </p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+
+      <!-- Карточка 1 -->
+      <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); position: relative;">
+        <div style="position: absolute; top: 12px; right: 12px; background-color: #ed3a3a; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+          <i class="fas fa-check" style="color: white; font-size: 20px;"></i>
+        </div>
+        <img src="https://i.pinimg.com/1200x/e3/9f/d1/e39fd1ebcd49a3e3959eb350c9979897.jpg" alt="Работа ученика" style="width: 100%; display: block;">
+        <div style="padding: 18px;">
+          <h4 style="margin: 0 0 8px 0; color: #1F2937; font-size: 1.1rem;">Крой одежды</h4>
+          <p style="color: #6B7280; margin: 0; font-size: 0.9rem;">Вероника Р., курс декабрь 2025</p>
+        </div>
+      </div>
+
+      <!-- Карточка 2 -->
+      <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); position: relative;">
+        <div style="position: absolute; top: 12px; right: 12px; background-color: #ed3a3a; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+          <i class="fas fa-check" style="color: white; font-size: 20px;"></i>
+        </div>
+        <img src="https://i.pinimg.com/736x/cb/32/06/cb3206af37753994f2e191e96e1c5346.jpg" alt="Работа ученика" style="width: 100%; display: block;">
+        <div style="padding: 18px;">
+          <h4 style="margin: 0 0 8px 0; color: #1F2937; font-size: 1.1rem;">Искусство шитья</h4>
+          <p style="color: #6B7280; margin: 0; font-size: 0.9rem;">Ксюша И., курс декабрь 2025</p>
+        </div>
+      </div>
+
+      <!-- Карточка 3 -->
+      <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); position: relative;">
+        <div style="position: absolute; top: 12px; right: 12px; background-color: #ed3a3a; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+          <i class="fas fa-check" style="color: white; font-size: 20px;"></i>
+        </div>
+        <img src="https://i.pinimg.com/1200x/81/8e/07/818e0744c18ecaff4f3c537cb5c07d67.jpg" alt="Работа ученика" style="width: 100%; display: block;">
+        <div style="padding: 18px;">
+          <h4 style="margin: 0 0 8px 0; color: #1F2937; font-size: 1.1rem;">Создавать модели</h4>
+          <p style="color: #6B7280; margin: 0; font-size: 0.9rem;">Настя Ш., курс декабрь 2025</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Экран 7: Отзывы учеников -->
+<section class="reviews" style="background-color: #501404; padding: 80px 0;">
+  <div class="container">
+    <h2 style="text-align: center; color: #ffffff;">Отзывы наших учеников</h2>
+    <div style="display: flex; overflow-x: auto; gap: 20px; padding: 20px 0; scrollbar-width: thin;">
+      
+      <div style="min-width: 300px; background: white; border-radius: 12px; padding: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+          <img src="https://i.pinimg.com/736x/3a/73/75/3a73754c591f308fe64d7846fb8de38a.jpg" alt="Катя" style="border-radius: 50%; width: 50px; height: 50px; object-fit: cover;">
+          <div>
+            <strong style="color: #1F2937;">Анна, 34 года</strong>
+            <div style="color: #6B7280; font-size: 0.9rem;">Окончила курс в октябре 2024</div>
+          </div>
+        </div>
+        <p style="font-style: italic; color: #4B5563; line-height: 1.5;">
+          «Никогда не думала, что смогу шить сама! Теперь шью всю одежду для себя и дочери.»
+        </p>
+      </div>
+
+      <div style="min-width: 300px; background: white; border-radius: 12px; padding: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+          <img src="https://i.pinimg.com/736x/0b/0d/c0/0b0dc007e8b72a56ff3e633bcdf4ba88.jpg" alt="Маша" style="border-radius: 50%; width: 50px; height: 50px; object-fit: cover;">
+          <div>
+            <strong style="color: #1F2937;">Мария, 28 лет</strong>
+            <div style="color: #6B7280; font-size: 0.9rem;">Окончила курс в августе 2024</div>
+          </div>
+        </div>
+        <p style="font-style: italic; color: #4B5563; line-height: 1.5;">
+          «Курс научил исскуством кроя для возможность выступить на модном показе.»
+        </p>
+      </div>
+      
+    </div>
+  </div>
+</section>
+<!-- Экран 8: Часто задаваемые вопросы -->
+<section class="faq" style="background-color: #501404; padding: 80px 0;">
+  <div class="container">
+    <h2 style="text-align: center; color: #ffffff; margin-bottom: 50px;">Часто задаваемые вопросы</h2>
+    
+    <div style="max-width: 800px; margin: 0 auto;">
+      <!-- Вопрос 1 -->
+      <div style="border-bottom: 1px solid #E5E7EB; padding: 20px 0;">
+        <h3 style="margin: 0 0 10px 0; color: #ffffff; font-size: 1.1rem;">Нужно ли иметь швейную машинку?</h3>
+        <p style="color: #ffffff; line-height: 1.5;">
+          Да. Мы подскажем бюджетные модели (от 15 000 ₽). На первых занятиях можно работать с общей машинкой в мастерской.
+        </p>
+      </div>
+
+
+      <!-- Вопрос 2 -->
+      <div style="border-bottom: 1px solid #E5E7EB; padding: 20px 0;">
+        <h3 style="margin: 0 0 10px 0; color: #ffffff; font-size: 1.1rem;">Сколько времени нужно уделять учёбе?</h3>
+        <p style="color: #ffffff; line-height: 1.5;">
+          4–6 часов в неделю: 2 занятия (по 1,5 ч), теория (1–2 ч) и практика (1–2 ч).
+        </p>
+      </div>
+
+      <!-- Вопрос 3 -->
+      <div style="border-bottom: 1px solid #E5E7EB; padding: 20px 0;">
+        <h3 style="margin: 0 0 10px 0; color: #ffffff; font-size: 1.1rem;">Выдаёте ли сертификат?</h3>
+        <p style="color: #ffffff; line-height: 1.5;">
+          Да. Вы получите электронный сертификат, бумажный (по запросу) и доступ к чату выпускников.
+        </p>
+      </div>
+
+
+      <!-- Вопрос 4 -->
+      <div style="border-bottom: 1px solid #E5E7EB; padding: 20px 0;">
+        <h3 style="margin: 0 0 10px 0; color: #ffffff; font-size: 1.1rem;">Можно ли оплатить в рассрочку?</h3>
+        <p style="color: #ffffff; line-height: 1.5;">
+          Да: без процентов на 3 месяца или с процентами на 6–12 месяцев (через банки‑партнёры). Для юрлиц — корпоративная оплата.
+        </p>
+      </div>
+
+
+      <!-- Вопрос 5 -->
+      <div style="border-bottom: 1px solid #E5E7EB; padding: 20px 0;">
+        <h3 style="margin: 0 0 10px 0; color: #ffffff; font-size: 1.1rem;">Что, если я никогда не шила?</h3>
+        <p style="color: #ffffff; line-height: 1.5;">
+          Курс для новичков. Программа: от стежков → простые изделия → сложные модели. Преподаватели сопровождают на каждом этапе.
+        </p>
+      </div>
+
+
+      <!-- Вопрос 6 -->
+      <div style="padding: 20px 0;">
+        <h3 style="margin: 0 0 10px 0; color: #ffffff; font-size: 1.1rem;">Есть ли обратная связь по работам?</h3>
+        <p style="color: #ffffff; line-height: 1.5;">
+          Да: проверка ДЗ (24 ч), комментарии, личные консультации (по запросу), разбор итогового проекта.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+ы
